@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minerador de Editais — Inteligência de Captação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="minerador.css">
+</head>
+
+<body>
+    <div class="app-content">
+        <header class="header">
+            <div>
+                <h1 class="header-title">Minerador de Editais</h1>
+                <p style="color: var(--on-surface-variant); margin-top: 5px;">Sistema Inteligente de Busca e Elaboração
+                    de Projetos</p>
+            </div>
+            <div id="status-badge"
+                style="color: var(--good); font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <span style="width: 8px; height: 8px; background: var(--good); border-radius: 50%;"></span> Online
+            </div>
+        </header>
+
+        <div class="scan-trigger-bar">
+            <div>
+                <h3 style="margin-bottom: 5px;">Monitoramento de Editais</h3>
+                <p style="font-size: 13px; color: var(--on-surface-variant);">Varredura diária em plataformas de fomento
+                    e órgãos estaduais.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-run-scan">
+                🔄 Forçar Nova Varredura
+            </button>
+        </div>
+
+        <section>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="font-size: 1.25rem;">Oportunidades Disponíveis</h2>
+                <input type="text" id="search-input" placeholder="Filtrar por nome..."
+                    style="padding: 10px; border-radius: 8px; background: var(--surface-container); border: 1px solid var(--outline-variant); color: white; width: 300px;">
+            </div>
+
+            <div class="editais-grid" id="editais-grid">
+                <!-- Carregando items... -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 50px; color: var(--on-surface-variant);">
+                    Conectando ao banco de dados...
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="minerador.js"></script>
+</body>
+
+</html>

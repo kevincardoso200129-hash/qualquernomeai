@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════
+   Minerador de Editais — Projeto Independente
+   ═══════════════════════════════════════════════ */
+
+:root {
+    --bg: #090f15;
+    --surface: #0d141b;
+    --surface-container: #131a22;
+    --surface-high: #182028;
+    --surface-highest: #1e272f;
+    --primary: #55b5ff;
+    --primary-container: #04a8ff;
+    --secondary: #00d2ff;
+    --on-surface: #e6ebf4;
+    --on-surface-variant: #a6abb4;
+    --outline-variant: #424850;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --radius: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--on-surface);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.app-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), rgba(0, 210, 255, 0.05));
+    border-radius: var(--radius);
+    margin-bottom: 30px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 210, 255, 0.1);
+}
+
+.header-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.scan-trigger-bar {
+    background: var(--surface-container);
+    border: 1px dashed var(--primary);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.editais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.edital-card {
+    background: var(--surface);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.edital-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 20px rgba(85, 181, 255, 0.4);
+}
+
+.edital-tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tag--open {
+    background: rgba(74, 222, 128, 0.1);
+    color: #4ade80;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 0;
+    border-top: 1px solid var(--outline-variant);
+    gap: 12px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-label {
+    font-size: 10px;
+    color: var(--on-surface-variant);
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.toast {
+    padding: 16px 24px;
+    border-radius: 12px;
+    background: var(--surface-highest);
+    color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
